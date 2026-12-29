@@ -1,0 +1,52 @@
+# Senhas e configurações locais (o .env.example deve ser commitado)
+.env
+.env.*
+!.env.example
+/auth.json
+/storage/*.key
+
+# Dependências (recriadas com "composer install" e "npm install")
+/vendor
+/node_modules
+
+# Arquivos gerados pelo frontend
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+
+# Bancos locais e backups
+*.sqlite
+*.sqlite-*
+*.sql
+*.sql.gz
+*.bak
+
+# Logs, cache e testes
+*.log
+/storage/pail
+/.phpunit.cache
+.phpunit.result.cache
+/coverage
+
+# Editores e ferramentas
+/.idea
+/.vscode
+/.zed
+/.nova
+/.cursor/
+/.codex
+/.claude/settings.local.json
+.phpactor.json
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Instruções para assistentes de IA (ficam só neste computador)
+/CLAUDE.md
+/AGENTS.md

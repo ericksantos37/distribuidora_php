@@ -1,0 +1,72 @@
+<?php
+
+// Regras usadas no projeto. As que não estiverem aqui aparecem em inglês.
+return [
+    'array' => 'O campo :attribute deve ser uma lista.',
+    'between' => [
+        'numeric' => 'O campo :attribute deve ficar entre :min e :max.',
+    ],
+    'boolean' => 'O campo :attribute deve ser verdadeiro ou falso.',
+    'confirmed' => 'A confirmação não é igual ao campo :attribute.',
+    'decimal' => 'O campo :attribute deve ter no máximo 2 casas decimais.',
+    'distinct' => 'O campo :attribute está repetido.',
+    'email' => 'Informe um e-mail válido.',
+    'enum' => 'O valor escolhido para :attribute não é válido.',
+    'exists' => 'O valor escolhido para :attribute não existe.',
+    'image' => 'O arquivo deve ser uma imagem.',
+    'in' => 'O valor escolhido para :attribute não é válido.',
+    'integer' => 'O campo :attribute deve ser um número inteiro.',
+    'list' => 'O campo :attribute deve ser uma lista.',
+    'lt' => [
+        'numeric' => 'O campo :attribute deve ser menor que :value.',
+    ],
+    'max' => [
+        'array' => 'O campo :attribute deve ter no máximo :max itens.',
+        'file' => 'O arquivo deve ter no máximo :max KB.',
+        'string' => 'O campo :attribute deve ter no máximo :max caracteres.',
+    ],
+    'mimes' => 'O arquivo deve ser do tipo: :values.',
+    'min' => [
+        'string' => 'O campo :attribute deve ter pelo menos :min caracteres.',
+    ],
+    'numeric' => 'O campo :attribute deve ser um número.',
+    'regex' => 'O campo :attribute não é válido.',
+    'required' => 'Preencha o campo :attribute.',
+    'string' => 'O campo :attribute deve ser um texto.',
+    'unique' => 'Já existe um cadastro com este :attribute.',
+    'uploaded' => 'Não foi possível enviar o arquivo. Ele pode ter mais de 2 MB.',
+
+    'custom' => [
+        'phone' => ['regex' => 'Informe o telefone com DDD, por exemplo: (11) 98765-4321.'],
+        'zip_code' => ['regex' => 'Informe o CEP com 8 números, por exemplo: 01310-100.'],
+    ],
+
+    'attributes' => [
+        'name' => 'nome',
+        'email' => 'e-mail',
+        'password' => 'senha',
+        'phone' => 'telefone',
+        'zip_code' => 'CEP',
+        'street' => 'rua',
+        'number' => 'número',
+        'complement' => 'complemento',
+        'neighborhood' => 'bairro',
+        'city' => 'cidade',
+        'state' => 'estado',
+        'role' => 'papel',
+        'category_id' => 'categoria',
+        'brand' => 'marca',
+        'description' => 'descrição',
+        'volume_ml' => 'volume',
+        'units_per_package' => 'unidades por embalagem',
+        'price' => 'preço',
+        'promotional_price' => 'preço promocional',
+        'stock' => 'estoque',
+        'image' => 'imagem',
+        'payment_method' => 'forma de pagamento',
+        'items' => 'itens',
+        'items.*.product_id' => 'produto',
+        'items.*.quantity' => 'quantidade',
+        'search' => 'pesquisa',
+    ],
+];

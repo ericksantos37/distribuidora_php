@@ -77,6 +77,19 @@ class AdminCrudTest extends TestCase
         $this->getJson("/api/admin/products/{$id}")->assertNotFound();
     }
 
+    public function test_products_can_be_filtered_by_status(): void
+    {
+        Product::factory()->create(['name' => 'Normal']);
+        Product::factory()->create(['name' => 'Inativo', 'is_active' => false]);
+        Product::factory()->create(['name' => 'Esgotado', 'stock' => 0]);
+        $names = fn (string $status) => $this->getJson("/api/admin/products?status={$status}")->assertOk()->json('data.*.name');
+
+        $this->assertSame(['Esgotado', 'Normal'], $names('active'));
+        $this->assertSame(['Inativo'], $names('inactive'));
+        $this->assertSame(['Esgotado'], $names('out_of_stock'));
+        $this->getJson('/api/admin/products?status=x')->assertJsonValidationErrors('status');
+    }
+
     public function test_products_with_the_same_name_get_different_slugs(): void
     {
         $data = ['category_id' => Category::factory()->create()->id, 'name' => 'Gin', 'volume_ml' => 750, 'price' => 80];

@@ -1,9 +1,48 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@source '../views';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, system-ui, sans-serif;
+
+    /* Cores da marca: para mudar a identidade do site, altere aqui. */
+    --color-brand: #12325f; /* azul escuro */
+    --color-brand-dark: #0a1f3f;
+    --color-sun: #dfa100; /* amarelo escuro */
+    --color-ink: #14202e;
+    --color-muted: #566272;
+    --color-line: #dde2e8;
+    --color-surface: #eff2f5; /* fundos discretos */
+    --color-field: #7d8896; /* borda dos campos */
+    --color-faint: #a9b2bd; /* itens desativados */
+    --color-danger: #b3121d; /* erros */
+}
+
+@layer base {
+    body {
+        @apply bg-white font-sans text-base text-ink antialiased;
+    }
+
+    h1,
+    h2 {
+        @apply font-display font-bold leading-none;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-ink);
+        outline-offset: 2px;
+    }
+}
+
+@utility container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
 }

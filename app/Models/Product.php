@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\OrderStatus;
 use App\Models\Concerns\HasSlug;
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -9,12 +10,13 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 #[Fillable([
     'category_id', 'name', 'slug', 'brand', 'description', 'volume_ml',
-    'units_per_package', 'price', 'stock', 'is_alcoholic', 'is_active',
+    'units_per_package', 'price', 'promotional_price', 'stock', 'is_alcoholic', 'is_active',
 ])]
 class Product extends Model
 {
@@ -40,6 +42,7 @@ class Product extends Model
     {
         return [
             'price' => 'decimal:2',
+            'promotional_price' => 'decimal:2',
             'is_alcoholic' => 'boolean',
             'is_active' => 'boolean',
         ];
@@ -50,10 +53,21 @@ class Product extends Model
         return $this->belongsTo(Category::class);
     }
 
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    /** Preço que o cliente paga: o promocional, se houver. */
+    public function currentPrice(): string
+    {
+        return $this->promotional_price ?? $this->price;
+    }
+
     /** Link público da imagem, ou null se o produto não tiver uma. */
     public function imageUrl(): ?string
     {
-        return $this->image_path ? Storage::disk(self::IMAGE_DISK)->url($this->image_path) : null;
+        return $this->image_path ? asset('storage/'.$this->image_path) : null;
     }
 
     /** Imagem para o catálogo: a do produto ou a padrão "Sem foto". */
@@ -78,6 +92,19 @@ class Product extends Model
     public function scopeActive(Builder $query): void
     {
         $query->where('is_active', true);
+    }
+
+    public function scopeOnSale(Builder $query): void
+    {
+        $query->whereNotNull('promotional_price');
+    }
+
+    /** Ordena pela quantidade vendida, sem contar pedidos cancelados. */
+    public function scopeBestSellers(Builder $query): void
+    {
+        $query->withSum([
+            'orderItems as sold_quantity' => fn (Builder $items) => $items->whereRelation('order', 'status', '!=', OrderStatus::Cancelled),
+        ], 'quantity')->orderByDesc('sold_quantity');
     }
 
     /** Encontra produtos cujo nome ou marca contenha todas as palavras, mesmo incompletas. */

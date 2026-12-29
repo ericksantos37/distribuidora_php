@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ListProductsRequest;
+use App\Http\Requests\ListAdminProductsRequest;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Http\Resources\Admin\AdminProductResource;
@@ -16,12 +16,18 @@ use Illuminate\Http\Response;
 class ProductController extends Controller
 {
     /** Listar e pesquisar produtos (inclui os inativos) */
-    public function index(ListProductsRequest $request): AnonymousResourceCollection
+    public function index(ListAdminProductsRequest $request): AnonymousResourceCollection
     {
         return AdminProductResource::collection(
             Product::with('category')
                 ->search($request->validated('search'))
                 ->inCategory($request->validated('category'))
+                ->when($request->validated('status'), fn ($query, $status) => match ($status) {
+                    'active' => $query->where('is_active', true),
+                    'inactive' => $query->where('is_active', false),
+                    'out_of_stock' => $query->where('stock', 0),
+                })
+                ->when($request->boolean('on_sale'), fn ($query) => $query->onSale())
                 ->orderBy('name')
                 ->orderBy('id')
                 ->paginate((int) ($request->validated('per_page') ?? 20))

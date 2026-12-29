@@ -25,6 +25,7 @@ class AdminProductResource extends JsonResource
             'volume_ml' => $this->volume_ml,
             'units_per_package' => $this->units_per_package,
             'price' => $this->price,
+            'promotional_price' => $this->promotional_price,
             'stock' => $this->stock,
             'is_alcoholic' => $this->is_alcoholic,
             'is_active' => $this->is_active,

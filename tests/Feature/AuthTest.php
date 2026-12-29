@@ -39,6 +39,18 @@ class AuthTest extends TestCase
             ->assertJsonValidationErrors(['email', 'password']);
     }
 
+    public function test_validation_messages_are_in_portuguese(): void
+    {
+        $this->app->setLocale('pt_BR');
+
+        $errors = $this->postJson('/api/register', ['email' => 'x', 'password' => '123', 'phone' => '1'])->json('errors');
+
+        $this->assertSame('Preencha o campo nome.', $errors['name'][0]);
+        $this->assertSame('Informe um e-mail válido.', $errors['email'][0]);
+        $this->assertContains('O campo senha deve ter pelo menos 8 caracteres.', $errors['password']);
+        $this->assertStringContainsString('telefone com DDD', $errors['phone'][0]);
+    }
+
     public function test_login_and_logout(): void
     {
         User::factory()->create(['email' => 'maria@example.com', 'password' => 'segredo-123']);

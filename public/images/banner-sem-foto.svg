@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" role="img" aria-label="Banner sem foto">
+  <rect width="1600" height="560" fill="#dde2e8"/>
+  <g fill="#b3bdc9">
+    <path d="M690 130h28v52c0 18 28 28 28 62v122c0 10-7 16-16 16h-52c-9 0-16-6-16-16V244c0-34 28-44 28-62z"/>
+    <path d="M774 214h72l-8 160c0 5-4 8-9 8h-38c-5 0-9-3-9-8z"/>
+    <path d="M874 206c0-6 5-10 10-10h52c5 0 10 4 10 10v166c0 6-5 10-10 10h-52c-5 0-10-4-10-10z"/>
+  </g>
+  <text x="804" y="446" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="600" fill="#566272">Sem foto</text>
+</svg>

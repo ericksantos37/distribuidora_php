@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 // Catálogo público (somente leitura)
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/products', [ProductController::class, 'index']);
+Route::get('/products/best-sellers', [ProductController::class, 'bestSellers']);
 Route::get('/products/suggestions', [ProductController::class, 'suggestions']); // antes de {slug}
 Route::get('/products/{slug}', [ProductController::class, 'show']);
 

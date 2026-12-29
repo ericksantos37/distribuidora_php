@@ -22,10 +22,20 @@ class ProductController extends Controller
                 ->with('category')
                 ->search($request->validated('search'))
                 ->inCategory($request->validated('category'))
+                ->when($request->validated('ids'), fn ($query, $ids) => $query->whereKey($ids))
+                ->when($request->boolean('on_sale'), fn ($query) => $query->onSale())
                 ->orderBy('name')
                 ->orderBy('id')
                 ->paginate((int) ($request->validated('per_page') ?? 12))
                 ->withQueryString()
+        );
+    }
+
+    /** Mais vendidos (até 8 produtos) */
+    public function bestSellers(): AnonymousResourceCollection
+    {
+        return ProductResource::collection(
+            Product::active()->with('category')->bestSellers()->orderBy('name')->orderBy('id')->limit(8)->get()
         );
     }
 

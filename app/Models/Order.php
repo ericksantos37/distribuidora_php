@@ -75,13 +75,13 @@ class Order extends Model
                 }
 
                 // Conta em centavos para não haver erro de arredondamento.
-                $subtotalInCents = (int) round((float) $product->price * 100) * $quantity;
+                $subtotalInCents = (int) round((float) $product->currentPrice() * 100) * $quantity;
                 $totalInCents += $subtotalInCents;
 
                 $lines[] = [
                     'product_id' => $product->id,
                     'product_name' => $product->name,
-                    'unit_price' => $product->price,
+                    'unit_price' => $product->currentPrice(),
                     'quantity' => $quantity,
                     'subtotal' => self::centsToDecimal($subtotalInCents),
                 ];
